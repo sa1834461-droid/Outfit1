@@ -1,0 +1,55 @@
+{
+  "version": 2,
+  "functions": {
+    "api/outfit.py": {
+      "runtime": "python3.9",
+      "maxDuration": 30
+    }
+  },
+  "routes": [
+    {
+      "src": "/",
+      "dest": "/api/outfit.py"
+    },
+    {
+      "src": "/outfit",
+      "dest": "/api/outfit.py",
+      "methods": ["GET", "OPTIONS"]
+    },
+    {
+      "src": "/health",
+      "dest": "/api/outfit.py"
+    },
+    {
+      "src": "/outfit-info",
+      "dest": "/api/outfit.py"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/api/outfit.py"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Access-Control-Allow-Methods",
+          "value": "GET, OPTIONS"
+        },
+        {
+          "key": "Access-Control-Allow-Headers",
+          "value": "Content-Type, Authorization, X-Requested-With"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
+    }
+  ]
+}
